@@ -6,7 +6,7 @@ import ProjectsSection from "@/components/section/projects-section"
 import WorkSection from "@/components/section/work-section"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { BlurFade } from "@/components/ui/blur-fade"
-import { FlickeringGrid } from "@/components/ui/flickering-grid"
+import { HalftonePortraitGrid } from "@/components/halftone-portrait-grid"
 import { TooltipProvider } from "@/components/ui/tooltip"
 import { DATA } from "@/data/resume"
 
@@ -15,23 +15,12 @@ const BLUR_FADE_DELAY = 0.04
 export default function App() {
   return (
     <TooltipProvider delayDuration={0}>
-      <div className="relative min-h-svh bg-background font-sans text-foreground antialiased">
-        <div className="absolute inset-x-0 top-0 z-0 h-[100px] overflow-hidden">
-          <FlickeringGrid
-            className="size-full"
-            squareSize={2}
-            gridGap={2}
-            style={{
-              maskImage: "linear-gradient(to bottom, black, transparent)",
-              WebkitMaskImage:
-                "linear-gradient(to bottom, black, transparent)",
-            }}
-          />
-        </div>
+      <div className="relative min-h-svh overflow-x-hidden bg-background font-sans text-foreground antialiased">
+        <HalftonePortraitGrid imageSrc={DATA.avatarHalftoneSrc} />
 
         <div className="relative z-10 mx-auto max-w-2xl px-6 py-12 pb-24 sm:py-24">
           <main className="relative flex min-h-dvh flex-col gap-14">
-            <section id="hero">
+            <section id="hero" className="relative">
               <div className="mx-auto w-full max-w-2xl space-y-8">
                 <div className="flex flex-col justify-between gap-2 gap-y-6 md:flex-row">
                   <div className="order-2 flex flex-col gap-2 md:order-1">
