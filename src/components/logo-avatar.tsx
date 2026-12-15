@@ -36,6 +36,10 @@ export function LogoAvatar({
       <img
         src={src}
         alt={alt}
+        width={40}
+        height={40}
+        loading="lazy"
+        decoding="async"
         className="size-full object-contain"
         onError={() => setImageError(true)}
       />
