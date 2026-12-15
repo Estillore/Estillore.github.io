@@ -34,6 +34,13 @@ Blast radius: page shell + sections under `src/` (see `docs/plans/current.json`)
 | Avatar | GitHub u/70312672 | yes |
 | Social | GitHub only | yes |
 
+### Light-only follow-up (owner feedback on PR #2)
+
+- Removed dock theme toggle, `ModeToggle`, `ThemeInit`, `AnimatedThemeToggler`.
+- Removed `dark` class bootstrap, `.dark` CSS tokens, `@custom-variant dark`, and used-component `dark:` variants.
+- Forced `color-scheme: light` on `html` so OS dark preference does not invert the page.
+- Deleted unused dark-era UI (`button`/`dialog`/`sheet`/`tabs`/`shine-border`/`dot-pattern`/`card`/`scroll-area`).
+
 EVIDENCE: manual content audit + `npm run build` -> PASS
 
 **Next skill:** `guided-verify`

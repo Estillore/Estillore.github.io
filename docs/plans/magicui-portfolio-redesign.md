@@ -10,11 +10,14 @@ Redesign Estillore.github.io to closely match the Magic UI portfolio template (h
 - Hero with greeting, tagline, avatar
 - About, Work (expandable), Education, Skills cloud, Projects cards, Contact
 - Floating bottom Dock with tooltips + theme toggle
-- BlurFade staggered entrances; dark/light mode
+- BlurFade staggered entrances; light mode only
 - Static export only; Pages deploy unchanged
 - No invented employers, dates, metrics, emails, or socials (GitHub only)
 
 ## Non-goals
+
+- Dark mode / theme toggle (owner: light-only)
+
 
 - Blog / hackathons sections from the template
 - Next.js server features

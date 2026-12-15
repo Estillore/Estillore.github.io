@@ -4,7 +4,7 @@
 
 - Framework: Vite 8 + React 19 + TypeScript + Tailwind 4 + shadcn/ui (radix-nova) + Magic UI. Source of standards: Magic UI portfolio template (https://github.com/dillionverma/portfolio) + existing project components.
 - ui.surface: website — portfolio redesign to match https://portfolio-magicui.vercel.app/
-- Design direction: single centered `max-w-2xl` column; hero greeting + avatar; About; expandable Work; Education; Skills badge cloud; Projects cards; Contact card; floating Dock nav with theme toggle; BlurFade stagger; dark/light.
+- Design direction: single centered `max-w-2xl` column; hero greeting + avatar; About; expandable Work; Education; Skills badge cloud; Projects cards; Contact card; floating Dock nav (Home + GitHub only); BlurFade stagger; light mode only (no dark theme / toggle).
 - Structure: keep Vite static SPA (not Next.js). Port template patterns, not the App Router or blog/hackathons.
 - Content invariant: only Marcx Estillore facts from profile README / existing site. No invented employers, dates, emails, or socials beyond GitHub. Education: BS Artificial Intelligence at AMA University / AMACC Cavite (1st year). Avatar: GitHub `u/70312672`.
 - Plan file: overwrite `docs/plans/current.json` only for Plan IR. Human-readable plan: `docs/plans/magicui-portfolio-redesign.md`.

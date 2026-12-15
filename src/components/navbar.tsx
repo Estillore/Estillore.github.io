@@ -1,5 +1,4 @@
 import { Dock, DockIcon } from "@/components/ui/dock"
-import { ModeToggle } from "@/components/mode-toggle"
 import { Separator } from "@/components/ui/separator"
 import {
   Tooltip,
@@ -53,21 +52,6 @@ export default function Navbar() {
               </Tooltip>
             )
           })}
-
-        <Separator orientation="vertical" className="m-auto h-2/3 w-px bg-border" />
-
-        <Tooltip>
-          <TooltipTrigger asChild>
-            <div>
-              <DockIcon className="size-full cursor-pointer rounded-3xl border border-border bg-background p-0 text-muted-foreground backdrop-blur-3xl transition-colors hover:bg-muted hover:text-foreground">
-                <ModeToggle className="size-full cursor-pointer" />
-              </DockIcon>
-            </div>
-          </TooltipTrigger>
-          <TooltipContent side="top" sideOffset={8}>
-            <p>Theme</p>
-          </TooltipContent>
-        </Tooltip>
       </Dock>
     </div>
   )

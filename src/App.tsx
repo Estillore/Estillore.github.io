@@ -3,7 +3,6 @@ import Navbar from "@/components/navbar"
 import ContactSection from "@/components/section/contact-section"
 import ProjectsSection from "@/components/section/projects-section"
 import WorkSection from "@/components/section/work-section"
-import { ThemeInit } from "@/components/theme-init"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { BlurFade } from "@/components/ui/blur-fade"
 import { FlickeringGrid } from "@/components/ui/flickering-grid"
@@ -15,7 +14,6 @@ const BLUR_FADE_DELAY = 0.04
 export default function App() {
   return (
     <TooltipProvider delayDuration={0}>
-      <ThemeInit />
       <div className="relative min-h-svh bg-background font-sans text-foreground antialiased">
         <div className="absolute inset-x-0 top-0 z-0 h-[100px] overflow-hidden">
           <FlickeringGrid
