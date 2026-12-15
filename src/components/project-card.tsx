@@ -1,117 +1,101 @@
+"use client"
+
 import { useState } from "react"
 import { Lock } from "lucide-react"
 
 import { Badge } from "@/components/ui/badge"
-import { Button } from "@/components/ui/button"
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogHeader,
-  DialogTitle,
-  DialogTrigger,
-} from "@/components/ui/dialog"
-import { ShineBorder } from "@/components/ui/shine-border"
-import type { Project } from "@/data/portfolio"
 import { cn } from "@/lib/utils"
 
-type ProjectCardProps = {
-  project: Project
-  compact?: boolean
-}
+function ProjectImage({ src, alt }: { src: string; alt: string }) {
+  const [imageError, setImageError] = useState(false)
 
-export function ProjectCard({ project, compact = false }: ProjectCardProps) {
-  const [open, setOpen] = useState(false)
-  const hasScreens = Boolean(project.screens?.length)
+  if (!src || imageError) {
+    return <div className="h-48 w-full bg-muted" />
+  }
 
   return (
-    <article
+    <img
+      src={src}
+      alt={alt}
+      className="h-48 w-full object-cover object-top"
+      onError={() => setImageError(true)}
+      loading="lazy"
+    />
+  )
+}
+
+interface Props {
+  title: string
+  href?: string
+  description: string
+  dates: string
+  tags: readonly string[]
+  image?: string
+  className?: string
+}
+
+export function ProjectCard({
+  title,
+  href,
+  description,
+  dates,
+  tags,
+  image,
+  className,
+}: Props) {
+  const privateProject = !href
+
+  return (
+    <div
       className={cn(
-        "group relative flex flex-col overflow-hidden rounded-xl border border-border/80 bg-card text-card-foreground",
-        compact && "bg-transparent"
+        "flex h-full flex-col overflow-hidden rounded-xl border border-border transition-all duration-200 hover:ring-2 hover:ring-muted",
+        className
       )}
     >
-      {!compact && project.featured ? (
-        <ShineBorder
-          className="pointer-events-none absolute inset-0 rounded-[inherit]"
-          shineColor={["#737373", "#a3a3a3", "#525252"]}
-          borderWidth={1}
-          duration={16}
-        />
-      ) : null}
-
-      {project.cover ? (
-        <div className="relative overflow-hidden border-b border-border/70 bg-muted/40">
-          <img
-            src={project.cover}
-            alt={project.coverAlt ?? project.name}
-            className="aspect-[16/10] w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.02]"
-            loading="lazy"
-          />
-        </div>
-      ) : null}
-
-      <div className={cn("flex flex-1 flex-col gap-4 p-5", compact && "p-0 pt-1")}>
-        <div className="flex flex-col gap-2">
-          <div className="flex flex-wrap items-center gap-2">
-            <h3 className="text-lg font-semibold tracking-tight text-foreground">
-              {project.name}
-            </h3>
-            {project.private ? (
-              <Badge variant="secondary" className="gap-1 font-normal">
-                <Lock className="size-3" />
-                Private
-              </Badge>
-            ) : null}
+      <div className="relative shrink-0">
+        {image ? (
+          <ProjectImage src={image} alt={title} />
+        ) : (
+          <div className="flex h-48 w-full items-center justify-center bg-muted text-sm text-muted-foreground">
+            Private project
           </div>
-          <p className="text-sm leading-relaxed text-muted-foreground">
-            {project.description}
-          </p>
-        </div>
-
-        <div className="mt-auto flex flex-wrap gap-1.5">
-          {project.tech.map((tech) => (
-            <Badge key={tech} variant="outline" className="font-normal">
-              {tech}
+        )}
+        {privateProject ? (
+          <div className="absolute top-2 right-2">
+            <Badge
+              variant="default"
+              className="flex items-center gap-1.5 bg-black text-xs text-white hover:bg-black/90"
+            >
+              <Lock className="size-3" />
+              Private
             </Badge>
-          ))}
-        </div>
-
-        {hasScreens ? (
-          <Dialog open={open} onOpenChange={setOpen}>
-            <DialogTrigger asChild>
-              <Button variant="outline" size="sm" className="w-fit">
-                More screens
-              </Button>
-            </DialogTrigger>
-            <DialogContent className="max-h-[90vh] max-w-4xl overflow-y-auto sm:max-w-4xl">
-              <DialogHeader>
-                <DialogTitle>{project.name}</DialogTitle>
-                <DialogDescription>
-                  Screenshots use sample or demo data only.
-                </DialogDescription>
-              </DialogHeader>
-              <div className="grid gap-4 sm:grid-cols-2">
-                {project.screens?.map((screen) => (
-                  <figure key={screen.src} className="flex flex-col gap-2">
-                    <img
-                      src={screen.src}
-                      alt={screen.alt}
-                      className="w-full rounded-lg border border-border object-cover"
-                      loading="lazy"
-                    />
-                    {screen.caption ? (
-                      <figcaption className="text-xs text-muted-foreground">
-                        {screen.caption}
-                      </figcaption>
-                    ) : null}
-                  </figure>
-                ))}
-              </div>
-            </DialogContent>
-          </Dialog>
+          </div>
         ) : null}
       </div>
-    </article>
+      <div className="flex flex-1 flex-col gap-3 p-5">
+        <div className="flex flex-col gap-1">
+          <h3 className="font-semibold">{title}</h3>
+          {dates && dates !== "Private" ? (
+            <time className="text-xs text-muted-foreground">{dates}</time>
+          ) : null}
+        </div>
+        <p className="flex-1 text-xs leading-relaxed text-pretty text-muted-foreground">
+          {description}
+        </p>
+        {tags.length > 0 ? (
+          <div className="mt-auto flex flex-wrap gap-1">
+            {tags.map((tag) => (
+              <Badge
+                key={tag}
+                variant="outline"
+                className="h-6 w-fit border border-border px-2 text-[11px] font-medium"
+              >
+                {tag}
+              </Badge>
+            ))}
+          </div>
+        ) : null}
+      </div>
+    </div>
   )
 }

@@ -1,0 +1,148 @@
+{
+  "goal": "Redesign Estillore.github.io to match the Magic UI portfolio template as a static Vite SPA with Marcx-only content, then open a PR without merging.",
+  "non_goals": [
+    "Blog or hackathons sections",
+    "Next.js App Router / SSR",
+    "Invented employers, emails, or social links beyond GitHub",
+    "Merging the PR"
+  ],
+  "blast_radius": {
+    "files": [
+      "AGENTS.md",
+      "docs/guided-frontend-design.md",
+      "docs/plans/magicui-portfolio-redesign.md",
+      "docs/plans/current.json",
+      "src/App.tsx",
+      "src/main.tsx",
+      "src/index.css",
+      "src/data/resume.ts",
+      "src/components/navbar.tsx",
+      "src/components/mode-toggle.tsx",
+      "src/components/icons.tsx",
+      "src/components/project-card.tsx",
+      "src/components/section/work-section.tsx",
+      "src/components/section/projects-section.tsx",
+      "src/components/section/contact-section.tsx",
+      "src/components/magicui/dock.tsx",
+      "src/components/magicui/blur-fade-text.tsx",
+      "src/components/magicui/flickering-grid.tsx",
+      "src/components/ui/tooltip.tsx",
+      "src/components/ui/blur-fade.tsx",
+      "src/components/about.tsx",
+      "src/components/experience.tsx",
+      "src/components/hero.tsx",
+      "src/components/projects.tsx",
+      "src/components/project-card.tsx",
+      "src/components/site-footer.tsx",
+      "src/components/site-header.tsx",
+      "src/components/skills.tsx",
+      "src/components/theme-init.tsx",
+      "src/data/portfolio.ts",
+      "package.json",
+      "package-lock.json"
+    ],
+    "justification": "UI redesign replaces the page shell and sections; old wide-layout files are deleted. Deploy workflow unchanged."
+  },
+  "steps": [
+    {
+      "file": "docs/guided-frontend-design.md",
+      "action": "Lock surface=website and Magic UI reference design decision",
+      "why": "guided-frontend before structure"
+    },
+    {
+      "file": "docs/plans/magicui-portfolio-redesign.md",
+      "action": "Write phased human-readable plan for the PR",
+      "why": "Owner asked for a committed plan doc"
+    },
+    {
+      "file": "src/data/resume.ts",
+      "action": "Introduce template-shaped DATA with Marcx content only",
+      "why": "Single content source matching reference shape"
+    },
+    {
+      "file": "src/App.tsx",
+      "action": "Replace wide layout with max-w-2xl section stack plus dock shell",
+      "why": "Visual parity with template layout"
+    },
+    {
+      "file": "src/components/section/work-section.tsx",
+      "action": "Implement expandable work accordion",
+      "why": "Match reference Work Experience"
+    },
+    {
+      "file": "src/components/section/projects-section.tsx",
+      "action": "Implement projects grid with screenshots and tech badges",
+      "why": "Match reference Projects"
+    },
+    {
+      "file": "src/components/section/contact-section.tsx",
+      "action": "Implement contact card with GitHub-only CTA",
+      "why": "Match reference Contact without inventing email"
+    },
+    {
+      "file": "src/components/navbar.tsx",
+      "action": "Floating dock with Home, GitHub, theme toggle",
+      "why": "Reference chrome"
+    },
+    {
+      "file": "package.json",
+      "action": "Add any missing deps for tooltip/dock if needed; run production build",
+      "why": "prove-it-works / guided-verify"
+    }
+  ],
+  "key_decisions": [
+    {
+      "decision": "Stay on Vite static SPA; port template UI patterns, not Next.js",
+      "why": "Existing Pages workflow and repo already ship Vite; Next static export would be a larger blast radius with no owner ask",
+      "exit_cost": "Low. Can migrate later if needed; components stay React."
+    },
+    {
+      "decision": "Omit blog/hackathons; Contact points at GitHub only",
+      "why": "No real content for those slots; inventing would violate content rules",
+      "exit_cost": "Low. Sections can be added when content exists."
+    },
+    {
+      "decision": "Subtract wide header/tabs/banner hero before adding dock layout",
+      "why": "subtract-before-you-add; minimize reader load on the new page",
+      "exit_cost": "Low. Old components can be recovered from git history."
+    }
+  ],
+  "nfr": {
+    "assumptions": [
+      "GitHub Pages remains the host with base path /",
+      "Education fact provided by owner is authoritative",
+      "No email or LinkedIn exists in the profile README"
+    ]
+  },
+  "test_strategy": {
+    "tests": [
+      "npm run build",
+      "Local preview smoke (accordion, theme toggle, project images)",
+      "Desktop/mobile light/dark screenshots vs reference structure",
+      "Manual content audit against resume data"
+    ]
+  },
+  "invariants": [
+    {
+      "rule": "No invented contact/social fields",
+      "enforcement": "resume.ts contact.social only includes GitHub; review checklist"
+    },
+    {
+      "rule": "Static deploy path unchanged",
+      "enforcement": "Do not edit .github/workflows/deploy.yml unless broken"
+    }
+  ],
+  "done_criteria": [
+    "Layout matches Magic UI portfolio regions",
+    "Marcx-only content plus stated education",
+    "Production build passes",
+    "Screenshots attached",
+    "PR open and not merged; plan doc linked"
+  ],
+  "accuracy": {
+    "mutation_scope": [],
+    "contract_tests": [],
+    "arch_rules": []
+  },
+  "source_of_standards": "Magic UI portfolio template (dillionverma/portfolio) + existing Vite/shadcn project"
+}
