@@ -84,6 +84,18 @@ export const DATA = {
       description:
         "Built the Velamart accounting and payroll web app for Velamart.",
     },
+    {
+      company: "Start and Thrive",
+      href: "",
+      badges: [] as string[],
+      location: "Client project",
+      title: "Freelance Software Engineer",
+      logoUrl: "/logos/startandthrive.png",
+      start: "Client project",
+      end: "",
+      description:
+        "Built a Next.js workspace app for an office support services business with wiki pages, databases (table, board and calendar views), comments, and per-user data isolation.",
+    },
   ],
   education: [
     {
