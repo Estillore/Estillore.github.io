@@ -1,5 +1,6 @@
 import BlurFadeText from "@/components/magicui/blur-fade-text"
 import Navbar from "@/components/navbar"
+import { LogoAvatar } from "@/components/logo-avatar"
 import ContactSection from "@/components/section/contact-section"
 import ProjectsSection from "@/components/section/projects-section"
 import WorkSection from "@/components/section/work-section"
@@ -96,7 +97,10 @@ export default function App() {
                     >
                       <div className="flex items-center justify-between gap-x-3">
                         <div className="flex min-w-0 flex-1 items-center gap-x-3">
-                          <div className="size-8 shrink-0 rounded-full border bg-muted p-1 shadow ring-2 ring-border md:size-10" />
+                          <LogoAvatar
+                            src={education.logoUrl}
+                            alt={education.school}
+                          />
                           <div className="flex min-w-0 flex-1 flex-col gap-0.5">
                             <div className="font-semibold leading-none">
                               {education.school}
