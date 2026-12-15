@@ -104,10 +104,17 @@ export default function App() {
                             <div className="font-sans text-sm text-muted-foreground">
                               {education.degree}
                             </div>
+                            {"note" in education && education.note ? (
+                              <div className="font-sans text-xs text-muted-foreground">
+                                {education.note}
+                              </div>
+                            ) : null}
                           </div>
                         </div>
                         <div className="shrink-0 text-right text-xs text-muted-foreground tabular-nums">
-                          {education.start} – {education.end}
+                          {education.end
+                            ? `${education.start} – ${education.end}`
+                            : education.start}
                         </div>
                       </div>
                     </BlurFade>
