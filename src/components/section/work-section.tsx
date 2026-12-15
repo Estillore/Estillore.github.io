@@ -19,7 +19,7 @@ export default function WorkSection() {
         <AccordionItem
           key={work.company}
           value={work.company}
-          className="grid gap-2 border-b-0"
+          className="grid gap-2 border-b-0 not-last:border-b-0"
         >
           <AccordionTrigger className="group cursor-pointer rounded-none p-0 transition-colors hover:no-underline [&>[data-slot=accordion-trigger-icon]]:hidden">
             <div className="flex w-full items-center justify-between gap-x-3 text-left">
