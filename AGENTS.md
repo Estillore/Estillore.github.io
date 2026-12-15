@@ -10,3 +10,4 @@
 - Plan file: overwrite `docs/plans/current.json` only for Plan IR. Human-readable plan: `docs/plans/magicui-portfolio-redesign.md`.
 - Gotcha: template uses Next.js `Link` / `react-markdown` / next-themes; adapt to `<a>`, plain text/markdown-lite, and class-based theme toggle for static Pages deploy.
 - Deploy: existing `.github/workflows/deploy.yml` → GitHub Pages at root (`base: "/"`).
+- Verify 2026-12-15: npm run build PASS; preview screenshots desktop/mobile light/dark captured; PR opened (do not merge).
