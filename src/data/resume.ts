@@ -96,6 +96,18 @@ export const DATA = {
       description:
         "Built a Next.js workspace app for an office support services business with wiki pages, databases (table, board and calendar views), comments, and per-user data isolation.",
     },
+    {
+      company: "ServPro Consolidated Inc.",
+      href: "",
+      badges: [] as string[],
+      location: "Client project",
+      title: "Freelance Software Engineer",
+      logoUrl: "/logos/servpro-consolidated.webp",
+      start: "Client project",
+      end: "",
+      description:
+        "Built web apps for ServPro Consolidated Inc., including a medical inventory system with barcode tracking and a sales and scheduling app with a daily event calendar.",
+    },
   ],
   education: [
     {
