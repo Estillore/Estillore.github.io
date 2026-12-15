@@ -49,7 +49,15 @@ export default function App() {
                   </div>
                   <BlurFade delay={BLUR_FADE_DELAY} className="order-1 md:order-2">
                     <Avatar className="size-24 rounded-full border shadow-lg ring-4 ring-muted md:size-32">
-                      <AvatarImage alt={DATA.name} src={DATA.avatarUrl} />
+                      <AvatarImage
+                        alt={DATA.name}
+                        src={DATA.avatarUrl}
+                        width={128}
+                        height={128}
+                        loading="eager"
+                        decoding="async"
+                        fetchPriority="high"
+                      />
                       <AvatarFallback>{DATA.initials}</AvatarFallback>
                     </Avatar>
                   </BlurFade>

@@ -17,9 +17,13 @@ function ProjectImage({ src, alt }: { src: string; alt: string }) {
     <img
       src={src}
       alt={alt}
-      className="h-48 w-full object-cover object-top"
-      onError={() => setImageError(true)}
+      width={960}
+      height={384}
       loading="lazy"
+      decoding="async"
+      className="h-48 w-full object-cover object-top"
+      style={{ aspectRatio: "960 / 384" }}
+      onError={() => setImageError(true)}
     />
   )
 }
