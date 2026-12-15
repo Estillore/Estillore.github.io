@@ -8,12 +8,15 @@ export function LogoAvatar({
   src,
   alt,
   className,
+  fit = "contain",
 }: {
   src: string
   alt: string
   className?: string
+  fit?: "contain" | "cover"
 }) {
   const [imageError, setImageError] = useState(false)
+  const cover = fit === "cover"
 
   if (!src || imageError) {
     return (
@@ -29,7 +32,8 @@ export function LogoAvatar({
   return (
     <div
       className={cn(
-        "flex size-8 shrink-0 items-center justify-center overflow-hidden rounded-full border bg-white p-1 shadow ring-2 ring-border md:size-10",
+        "flex size-8 shrink-0 items-center justify-center overflow-hidden rounded-full border shadow ring-2 ring-border md:size-10",
+        cover ? "bg-transparent p-0" : "bg-white p-1",
         className
       )}
     >
@@ -40,7 +44,10 @@ export function LogoAvatar({
         height={40}
         loading="lazy"
         decoding="async"
-        className="size-full object-contain"
+        className={cn(
+          "size-full",
+          cover ? "object-cover" : "object-contain"
+        )}
         onError={() => setImageError(true)}
       />
     </div>

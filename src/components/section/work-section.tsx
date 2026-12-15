@@ -24,7 +24,13 @@ export default function WorkSection() {
           <AccordionTrigger className="group cursor-pointer rounded-none p-0 transition-colors hover:no-underline [&>[data-slot=accordion-trigger-icon]]:hidden">
             <div className="flex w-full items-center justify-between gap-x-3 text-left">
               <div className="flex min-w-0 flex-1 items-center gap-x-3">
-                <LogoAvatar src={work.logoUrl} alt={work.company} />
+                <LogoAvatar
+                  src={work.logoUrl}
+                  alt={work.company}
+                  fit={
+                    work.company === "Start and Thrive" ? "cover" : "contain"
+                  }
+                />
                 <div className="flex min-w-0 flex-1 flex-col gap-0.5">
                   <div className="flex items-center gap-2 font-semibold leading-none">
                     {work.company}
