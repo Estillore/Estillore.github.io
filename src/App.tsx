@@ -46,6 +46,11 @@ export default function App() {
                       delay={BLUR_FADE_DELAY}
                       text={DATA.description}
                     />
+                    <BlurFade delay={BLUR_FADE_DELAY * 1.5}>
+                      <p className="w-fit rounded-md border border-border bg-muted/40 px-2.5 py-1 text-xs text-muted-foreground">
+                        {DATA.availabilityShort}
+                      </p>
+                    </BlurFade>
                   </div>
                   <BlurFade delay={BLUR_FADE_DELAY} className="order-1 md:order-2">
                     <Avatar className="size-24 rounded-full border shadow-lg ring-4 ring-muted md:size-32">

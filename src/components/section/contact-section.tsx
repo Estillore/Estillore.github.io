@@ -23,7 +23,7 @@ export default function ContactSection() {
           Get in Touch
         </h2>
         <p className="mx-auto max-w-lg text-balance text-muted-foreground">
-          Want to chat? Reach me on{" "}
+          {DATA.availability} Reach me on{" "}
           <a
             href={DATA.contact.social.GitHub.url}
             target="_blank"
@@ -32,7 +32,7 @@ export default function ContactSection() {
           >
             GitHub
           </a>
-          . I&apos;ll respond whenever I can.
+          .
         </p>
       </div>
     </div>

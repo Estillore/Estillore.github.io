@@ -8,6 +8,9 @@ export const DATA = {
   url: "https://estillore.github.io",
   description:
     "Software Engineer. I build and maintain secure, production-grade web applications with a focus on healthcare data, automation and legacy modernization.",
+  availabilityShort: "Employed full-time · Open to outsourced / contract work",
+  availability:
+    "Currently employed full-time, so I'm not accepting direct employment offers. I'm open to outsourced projects and outsourced/contract roles.",
   summary:
     "I'm a Software Engineer at a U.S.-based acute dialysis company, with 2+ years in the role. I work on a large, continuously evolving codebase made up of many connected modules and business workflows. I handle sensitive healthcare-related data, so security and HIPAA requirements are part of everyday engineering, not an afterthought.\n\nI follow an Agile software development lifecycle and use AI-assisted development across planning, implementation, testing, review and delivery. I aim to improve systems without disrupting the workflows people already rely on. Most of my work is in private repositories, so this profile shows only a small part of it.",
   avatarUrl: "https://avatars.githubusercontent.com/u/70312672?v=4",
